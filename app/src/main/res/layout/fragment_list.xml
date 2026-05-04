@@ -1,79 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
-    android:fillViewport="true">
+    android:orientation="vertical"
+    android:background="#F5F5F5">
 
+    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="50dp"
+        android:layout_height="120dp"
+        android:background="#1565C0"
         android:orientation="vertical"
-        android:padding="16dp">
+       android:gravity="bottom"
+        android:padding="24dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Daftar Layanan Servis"
+            android:text="Layanan yang Tersedia"
             android:textStyle="bold"
-            android:textSize="20sp"
-            android:padding="24dp"
-            android:layout_marginBottom="16dp"/>
+            android:textSize="18sp"
+            android:textColor="#FFFFFF" />
 
-        <!-- Item 1 -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardItem1"
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
-            android:layout_marginBottom="12dp">
-            <LinearLayout android:padding="16dp" android:orientation="vertical"
-                android:layout_width="match_parent" android:layout_height="wrap_content">
-                <TextView android:id="@+id/tvTitle1" android:textStyle="bold" android:textSize="16sp"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:id="@+id/tvDesc1" android:textColor="#666" android:textSize="14sp"
-                    android:layout_marginTop="4dp"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-        <!-- Item 2 -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardItem2"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
-            android:layout_marginBottom="12dp">
-            <LinearLayout android:padding="16dp" android:orientation="vertical"
-                android:layout_width="match_parent" android:layout_height="wrap_content">
-                <TextView android:id="@+id/tvTitle2" android:textStyle="bold" android:textSize="16sp"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:id="@+id/tvDesc2" android:textColor="#666" android:textSize="14sp"
-                    android:layout_marginTop="4dp"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-        <!-- Item 3 -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardItem3"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
-            android:layout_marginBottom="16dp">
-            <LinearLayout android:padding="16dp" android:orientation="vertical"
-                android:layout_width="match_parent" android:layout_height="wrap_content">
-                <TextView android:id="@+id/tvTitle3" android:textStyle="bold" android:textSize="16sp"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:id="@+id/tvDesc3" android:textColor="#666" android:textSize="14sp"
-                    android:layout_marginTop="4dp"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
+            android:text="Pilih layanan sesuai kebutuhan Anda"
+            android:textSize="12sp"
+            android:textColor="#BBDEFB" />
     </LinearLayout>
-</ScrollView>
+
+    <!-- RecyclerView data dari SQLite -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvServices"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="8dp" />
+
+</LinearLayout>
